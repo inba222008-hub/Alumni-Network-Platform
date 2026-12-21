@@ -1,0 +1,176 @@
+
+<div class="app">
+  <header class="topbar">
+    <a href="#home" class="brand">🎓 Alumni<span>Connect</span></a>
+    <button id="menuBtn" class="menu-btn">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#directory">Alumni</a>
+      <a href="#events">Events</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#fundraising">Fundraising</a>
+      <a href="#profile">Profile</a>
+      <a href="#admin">Admin</a>
+    </nav>
+    <button class="primary small" onclick="showLogin()">Login</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR COMMUNITY. YOUR FUTURE.</span>
+        <h1>Once a student,<br>always <span>connected.</span></h1>
+        <p>Reconnect with classmates, discover career opportunities,
+        find mentors and make a difference in your alumni community.</p>
+        <a class="primary button-link" href="#directory">Explore Alumni</a>
+        <a class="secondary button-link" href="#events">Explore Events</a>
+      </div>
+      <div class="hero-card">
+        <div class="graduate">🎓</div>
+        <h3>Stronger Together</h3>
+        <p>Connect. Learn. Grow. Give Back.</p>
+        <div class="mini-stats">
+          <div><strong>500+</strong><small>Connections</small></div>
+          <div><strong>25+</strong><small>Events</small></div>
+          <div><strong>100+</strong><small>Opportunities</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="alumniCount">6</strong><span>Alumni Profiles</span></div>
+      <div><strong id="eventCount">3</strong><span>Upcoming Events</span></div>
+      <div><strong id="jobCount">3</strong><span>Career Opportunities</span></div>
+      <div><strong>5</strong><span>Mentor Categories</span></div>
+    </section>
+
+    <section class="section" id="directory">
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR COMMUNITY</span><h2>Alumni Directory</h2></div>
+        <p>Find classmates and build valuable connections.</p>
+      </div>
+      <div class="filters">
+        <input id="searchAlumni" placeholder="Search name, skill or company...">
+        <select id="batchFilter">
+          <option value="">All batches</option>
+          <option>2010-2015</option><option>2016-2020</option>
+          <option>2021-2025</option>
+        </select>
+        <select id="locationFilter">
+          <option value="">All locations</option>
+          <option>Chennai</option><option>Mumbai</option>
+          <option>Bangalore</option><option>Delhi</option>
+          <option>Hyderabad</option>
+        </select>
+        <select id="professionFilter">
+          <option value="">All professions</option>
+          <option>Software Engineer</option><option>Data Scientist</option>
+          <option>Entrepreneur</option><option>Academician</option>
+          <option>Healthcare Professional</option>
+        </select>
+      </div>
+      <div id="alumniList" class="card-grid"></div>
+    </section>
+
+    <section class="section tinted" id="events">
+      <div class="section-heading">
+        <div><span class="eyebrow">MEET & CONNECT</span><h2>Alumni Events</h2></div>
+        <button class="primary" onclick="addEvent()">+ Create Event</button>
+      </div>
+      <div id="eventList" class="card-grid"></div>
+    </section>
+
+    <section class="section" id="jobs">
+      <div class="section-heading">
+        <div><span class="eyebrow">CAREER GROWTH</span><h2>Jobs & Internships</h2></div>
+        <button class="primary" onclick="addJob()">+ Post a Job</button>
+      </div>
+      <div id="jobList" class="card-grid"></div>
+    </section>
+
+    <section class="section tinted" id="mentorship">
+      <div class="section-heading">
+        <div><span class="eyebrow">LEARN FROM EXPERIENCE</span><h2>Mentorship Program</h2></div>
+        <p>Get guidance from experienced professionals.</p>
+      </div>
+      <div id="mentorList" class="card-grid"></div>
+    </section>
+
+    <section class="section" id="fundraising">
+      <div class="section-heading">
+        <div><span class="eyebrow">MAKE AN IMPACT</span><h2>Fundraising Campaigns</h2></div>
+        <button class="primary" onclick="addCampaign()">+ New Campaign</button>
+      </div>
+      <div id="campaignList" class="card-grid"></div>
+    </section>
+
+    <section class="section tinted" id="profile">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR JOURNEY</span><h2>Alumni Profile</h2></div>
+      </div>
+      <form id="profileForm" class="form-card">
+        <label>Full Name<input id="profileName" required placeholder="Enter your name"></label>
+        <label>Graduation Batch
+          <select id="profileBatch"><option>2010-2015</option><option>2016-2020</option><option>2021-2025</option></select>
+        </label>
+        <label>Profession<input id="profileProfession" required placeholder="e.g. Software Engineer"></label>
+        <label>Location
+          <select id="profileLocation"><option>Chennai</option><option>Mumbai</option><option>Bangalore</option><option>Delhi</option><option>Hyderabad</option></select>
+        </label>
+        <label>Company<input id="profileCompany" placeholder="Company name"></label>
+        <label>About You<textarea id="profileBio" placeholder="Your experience, skills and interests"></textarea></label>
+        <button class="primary" type="submit">Save Profile</button>
+        <p id="profileMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-heading"><div><span class="eyebrow">STAY INFORMED</span><h2>News & Success Stories</h2></div></div>
+      <div class="card-grid">
+        <article class="info-card"><div class="card-icon">🏆</div><h3>Alumni Achievements</h3><p>Celebrate professional milestones and inspiring success stories.</p></article>
+        <article class="info-card"><div class="card-icon">📢</div><h3>Community News</h3><p>Stay informed about announcements and campus updates.</p></article>
+        <article class="info-card"><div class="card-icon">📸</div><h3>Memories Together</h3><p>Reconnect through shared experiences and alumni gatherings.</p></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="admin">
+      <div class="section-heading"><div><span class="eyebrow">PLATFORM MANAGEMENT</span><h2>Admin Dashboard</h2></div></div>
+      <div class="stats admin-stats">
+        <div><strong id="adminAlumni">6</strong><span>Alumni</span></div>
+        <div><strong id="adminEvents">3</strong><span>Events</span></div>
+        <div><strong id="adminJobs">3</strong><span>Jobs</span></div>
+        <div><strong id="adminCampaigns">3</strong><span>Campaigns</span></div>
+      </div>
+      <div class="form-card">
+        <h3>Platform Tools</h3>
+        <p>Review sample platform activity and export your current project data.</p>
+        <button class="primary" onclick="downloadReport()">Download Report</button>
+        <button class="secondary" onclick="toggleTheme()">Toggle Dark Mode</button>
+        <button class="secondary" onclick="resetDemo()">Reset Demo Data</button>
+        <p id="adminMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="loginPanel" class="section login-section" hidden>
+      <div class="form-card">
+        <h2 id="loginTitle">Welcome Back</h2>
+        <p>Sign in to your alumni community demo.</p>
+        <form id="loginForm">
+          <label>Email<input type="email" id="loginEmail" required placeholder="you@example.com"></label>
+          <label>Password<input type="password" id="loginPassword" required minlength="4" placeholder="Enter password"></label>
+          <button class="primary" id="loginSubmit" type="submit">Login</button>
+        </form>
+        <p id="loginMessage" class="message"></p>
+        <button class="secondary" onclick="switchLoginMode()">Switch Login / Register</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="brand">🎓 Alumni<span>Connect</span></a>
+    <p>Building lifelong connections through education and community.</p>
+    <div><a href="#directory">Alumni</a> · <a href="#events">Events</a> · <a href="#jobs">Careers</a> · <a href="#news">News</a></div>
+    <small>© 2026 AlumniConnect · Educational demo project</small>
+  </footer>
+</div>
